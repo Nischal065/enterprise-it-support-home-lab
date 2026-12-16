@@ -7,11 +7,25 @@ enterprise IT support and system administration.
 
 ## Host Machine
 
-- Operating System: Windows
-- Processor: To be confirmed
-- RAM: To be confirmed
-- Available Storage: To be confirmed
-- Hypervisor: VMware Workstation Pro
+| Component | Specification |
+|---|---|
+| Operating System | Windows |
+| Processor | Intel Core i7-13620H (13th Gen) |
+| Physical CPU Cores | 10 |
+| Logical Processors | 16 |
+| Available Physical RAM | 31.71 GB |
+| Available Disk Storage | 547.37 GB |
+| Hypervisor | VMware Workstation Pro |
+
+## Hardware Assessment
+
+Host hardware specifications were collected using
+Windows PowerShell before allocating virtual machine
+resources.
+
+The assessment confirmed that the host has sufficient
+CPU, memory and storage resources to support two
+virtual machines simultaneously.
 
 ## Planned Virtual Machines
 
@@ -19,9 +33,9 @@ enterprise IT support and system administration.
 |---|---|---|
 | Hostname | DC01 | PC01 |
 | OS | Windows Server 2022 | Windows 11 Enterprise |
-| CPU | 2 cores | 2 cores |
-| RAM | 4 GB | 4 GB |
-| Virtual Disk | 60 GB | 64 GB |
+| Virtual CPUs | 4 | 4 |
+| RAM | 8 GB | 8 GB |
+| Virtual Disk | 80 GB | 80 GB |
 | IP Address | 192.168.50.10 | 192.168.50.20 |
 | Subnet Mask | 255.255.255.0 | 255.255.255.0 |
 | DNS Server | 192.168.50.10 | 192.168.50.10 |
@@ -33,28 +47,30 @@ corp.example.test
 ## Network Design
 
 Both virtual machines will communicate through an
-isolated private virtual network.
+isolated private VMware virtual network.
 
-The Windows Server will provide Active Directory
-Domain Services and DNS services.
+The server will provide Active Directory Domain
+Services and DNS services.
 
-The Windows 11 workstation will represent a standard
-employee computer.
+The workstation will represent a standard employee
+computer.
 
 ## Security Considerations
 
 - Use fictional employee accounts.
-- Keep the lab isolated from production networks.
-- Follow least-privilege access principles.
+- Isolate the lab from production networks.
+- Apply least-privilege access principles.
 - Never publish passwords or sensitive information.
-- Create VM snapshots before major configuration changes.
+- Create snapshots before major configuration changes.
 
 ## Current Progress
 
-- VMware Workstation Pro is installed.
-- Windows Server 2022 ISO download initiated.
-- Windows 11 Enterprise ISO download initiated.
-- GitHub documentation initiated.
+- [x] Hypervisor selection
+- [x] Host hardware assessment
+- [x] Virtual machine resource planning
+- [ ] ISO downloads completed
+- [ ] Virtual machine installation
+- [ ] Virtual network configuration
 
 ## Next Step
 
