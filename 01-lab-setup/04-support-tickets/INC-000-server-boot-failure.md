@@ -92,12 +92,12 @@ and verified that Windows Setup started successfully.
 
 ### Boot Failure
 
-![Boot failure](../07-screenshots/05-server-boot-failure.png)
+![Boot failure](../07-screenshots/05-server-boot-failure.png.png)
 
 ### Incorrect ISO Configuration
 
-![Incorrect ISO](../07-screenshots/06-incorrect-iso-configuration.png)
+![Incorrect ISO](../07-screenshots/06-incorrect-iso-configuration.png.png)
 
 ### Successful Boot After Resolution
 
-![Successful boot](../07-screenshots/07-server-boot-resolved.png)
+![Successful boot](../07-screenshots/07-server-boot-resolved.png.png)
