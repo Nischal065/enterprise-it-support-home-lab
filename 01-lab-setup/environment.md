@@ -76,3 +76,49 @@ computer.
 
 Install Windows Server 2022 and configure the
 initial virtual machine environment.
+
+## Active Directory and DNS Configuration
+
+| Component | Configuration |
+|---|---|
+| Hypervisor | VMware Workstation Pro |
+| Operating System | Windows Server 2022 Standard Evaluation |
+| Server Name | DC01 |
+| Domain | corp.example.test |
+| NetBIOS Name | CORP |
+| Domain Functional Level | Windows Server 2016 |
+| Virtual Network | VMnet2 - Host-only |
+| Subnet | 192.168.50.0/24 |
+| Static IP | 192.168.50.10 |
+| Subnet Mask | 255.255.255.0 |
+| Default Gateway | None |
+| DNS Server | 192.168.50.10 |
+| VMware DHCP | Disabled |
+| IPv6 Protocol | Enabled |
+| Reverse Lookup Zone | 50.168.192.in-addr.arpa |
+| Dynamic DNS Updates | Secure |
+| VMware Tools | Installed and running |
+
+## Installed Server Roles
+
+- Active Directory Domain Services
+- DNS Server
+- File and Storage Services
+
+## Validation
+
+- Active Directory domain verified
+- Global Catalog verified
+- Essential domain services running
+- Forward and reverse DNS records verified
+- LDAP SRV records verified
+- Domain controller DNS health checks passed
+
+## Known Issues
+
+Default nslookup queries may experience suffix-related
+delays. Absolute DNS queries and queries using -nosearch
+completed without observed timeouts.
+
+See INC-002 for troubleshooting details.
+
