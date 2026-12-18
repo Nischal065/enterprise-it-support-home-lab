@@ -83,22 +83,22 @@ documented for further investigation if required.
 ## Evidence
 
 ### Initial DNS Issue
-![DNS Timeouts](../../07-screenshots/22-ad-services-dns-verification.png)
+![DNS Timeouts](../07-screenshots/22-ad-services-dns-verification.png)
 
 ### Reverse Lookup Failure
-![Reverse Lookup Diagnostics](../../07-screenshots/28-dns-reverse-lookup-diagnostics.png)
+![Reverse Lookup Diagnostics](../07-screenshots/28-dns-reverse-lookup-diagnostics.png)
 
 ### Reverse Zone and PTR Configuration
-![Reverse Zone and PTR](../../07-screenshots/29-dns-reverse-zone-and-ptr.png)
+![Reverse Zone and PTR](../07-screenshots/29-dns-reverse-zone-and-ptr.png)
 
 ### IPv4 Resolution After Fix
-![IPv4 Resolution](../../07-screenshots/30-dns-resolution-after-fix.png)
+![IPv4 Resolution](../07-screenshots/30-dns-resolution-after-fix.png)
 
 ### Updated DNS Configuration
-![DNS Configuration](../../07-screenshots/33a-dns-client-ipv6-diagnostics.png)
+![DNS Configuration](../07-screenshots/33a-dns-client-ipv6-diagnostics.png)
 
 ### DNS Suffix Diagnostics
-![Suffix Diagnostics](../../07-screenshots/35-dns-suffix-diagnostics.png)
+![Suffix Diagnostics](../07-screenshots/35-dns-suffix-diagnostics.png)
 
 ### Final Health Check
-![Final Health Check](../../07-screenshots/34a-dns-final-health-check.png)
+![Final Health Check](../07-screenshots/34a-dns-final-health-check.png)
