@@ -256,7 +256,6 @@ configuration of the virtual lab environment.
 | Ticket | Incident | Status |
 |---|---|---|
 | INC-000 | Virtual machine boot failure | Resolved |
-| INC-001 | VMware clipboard integration failure | Resolved |
 | INC-002 | DNS resolution timeouts | Mitigated |
 
 ### Enterprise Support Scenarios
