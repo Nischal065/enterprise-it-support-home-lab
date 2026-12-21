@@ -169,10 +169,6 @@ Move-ADObject -TargetPath "OU=Computers,OU=CORP,DC=corp,DC=example,DC=test"
 
 ## Evidence
 
-### Initial Domain Join Failure
-
-![Domain join failure](../07-screenshots/66-pc01-domain-join-failure.png)
-
 ### Successful Domain Join
 
 ![Domain join success](../07-screenshots/67-pc01-domain-join-success.png)
