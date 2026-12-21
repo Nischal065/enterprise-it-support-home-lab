@@ -776,9 +776,6 @@ Detailed service request documentation:
 
 ![Finance employee least-privilege verification](../07-screenshots/86-finance-employee-least-privilege-verification.png)
 
-### Employee Authentication Recovery Snapshot
-
-![Employee authentication recovery snapshot](../07-screenshots/87-pc01-employee-authentication-complete-snapshot.png)
 
 Additional employee provisioning, first-login
 password change and access validation evidence
