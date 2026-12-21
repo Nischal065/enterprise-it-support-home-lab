@@ -9,8 +9,10 @@
 ![IAM](https://img.shields.io/badge/IAM-Configured-green)
 ![Windows 11](https://img.shields.io/badge/Windows%2011-Domain%20Joined-green)
 ![Secure Channel](https://img.shields.io/badge/Secure%20Channel-Verified-green)
+![Employee Authentication](https://img.shields.io/badge/Employee%20Authentication-3%2F3%20Validated-green)
 ![Least Privilege](https://img.shields.io/badge/Least%20Privilege-Validated-green)
-![File Services](https://img.shields.io/badge/File%20Services-Planned-lightgrey)
+![Onboarding](https://img.shields.io/badge/REQ--001-Closed-green)
+![File Services](https://img.shields.io/badge/File%20Services-Next-orange)
 ![Group Policy](https://img.shields.io/badge/Group%20Policy-Planned-lightgrey)
 
 ## Overview
@@ -33,12 +35,15 @@ practical technical and problem-solving skills.
 
 ## Project Status
 
-**In Progress — Core infrastructure, Active Directory,
-DNS, employee provisioning and workstation domain
-integration completed.**
+**In Progress - Phases 1 to 4 completed.**
+
+Core infrastructure, Active Directory, DNS, employee
+provisioning, workstation domain integration and
+employee authentication validation have been completed.
 
 The domain controller is operational, essential domain
-services are running, and DNS health checks have passed.
+services have been verified, and DNS health checks
+have passed.
 
 Departmental organisational units, security groups and
 three fictional employee accounts have been configured
@@ -52,17 +57,50 @@ Domain membership, secure channel functionality,
 domain controller discovery and computer organisational
 unit placement have been verified.
 
-Employee authentication, departmental security group
-membership, administrative access restrictions and
-least-privilege enforcement have been validated
-for the IT employee account.
+All three employees have completed domain authentication,
+first-login password changes, departmental security
+group verification and least-privilege testing.
 
-Authentication testing for the HR and Finance
-employees remains pending.
+Administrative privilege checks returned False,
+and the tested administrative command was denied
+for all three employee accounts.
+
+The employee onboarding service request REQ-001
+has been closed.
 
 The next major stage focuses on departmental shared
 folders, SMB permissions, NTFS permissions and
 role-based resource access.
+
+### Project Milestones
+
+| Phase | Description | Status |
+|---|---|---|
+| 1 | Infrastructure Deployment | Completed |
+| 2 | Active Directory and DNS | Completed |
+| 3 | Identity and Access Management | Completed |
+| 4 | Workstation Deployment | Completed |
+| 5 | File Services and Access Management | Next |
+| 6 | Group Policy and IT Support | Planned |
+| 7 | Endpoint Security and Monitoring | Planned |
+
+### Current Achievements
+
+| Metric | Result |
+|---|---|
+| Virtual machines deployed | 2 |
+| Active Directory domains deployed | 1 |
+| Domain-joined workstations | 1 |
+| Departmental security groups | 3 |
+| Employee accounts provisioned | 3 of 3 |
+| Employee authentication validated | 3 of 3 |
+| First-login password changes completed | 3 of 3 |
+| Employee least-privilege tests completed | 3 of 3 |
+| Actual lab incidents documented | 3 |
+| Actual lab incidents resolved | 2 |
+| Actual lab incidents mitigated | 1 |
+| Simulated service requests closed | 1 |
+| Project phases completed | 4 of 7 |
 
 ## Technologies
 
@@ -97,11 +135,12 @@ flowchart TD
     F["Active Directory Domain Services"]
     G["DNS Server"]
     H["Organisational Units"]
-    I["Security Groups"]
-    J["Employee Accounts"]
-    K["Domain: corp.example.test"]
-    L["Standard Domain User Session"]
-    M["Departmental File Shares - Planned"]
+    I["Departmental Security Groups"]
+    J["Domain: corp.example.test"]
+    K["James Miller - IT"]
+    L["Sarah Wilson - HR"]
+    M["Michael Brown - Finance"]
+    N["Departmental File Shares - Planned"]
 
     A --> B
     B --> C
@@ -112,16 +151,25 @@ flowchart TD
     F --> H
     F --> I
     F --> J
-    F --> K
-    E -. Domain Membership .-> K
-    J --> L
+    E -. Domain Membership .-> J
+    I --> K
+    I --> L
+    I --> M
+    K --> E
     L --> E
-    D -.-> M
+    M --> E
+    D -.-> N
 ```
 
 Both virtual machines operate within an isolated
 VMware host-only network without configured
 internet access.
+
+PC01 provides a shared testing platform for the
+three fictional departmental employee accounts.
+
+Each employee authenticates separately using
+their assigned Active Directory credentials.
 
 ## Environment Summary
 
@@ -231,13 +279,14 @@ for educational purposes.
 - Departmental security group memberships are configured.
 - Temporary passwords are assigned securely.
 - Password changes at first login are configured.
+- First-login password changes have been completed.
 - Employee accounts retain standard domain user privileges.
 - No unexpected privileged group memberships were observed.
 - Administrative credentials are protected.
 
 ### Group Membership Verification
 
-| Employee | Verified Group Membership |
+| Employee | Verified Active Directory Group Membership |
 |---|---|
 | James Miller | Domain Users, SG-IT |
 | Sarah Wilson | Domain Users, SG-HR |
@@ -246,17 +295,17 @@ for educational purposes.
 Employee group memberships were verified using
 Active Directory PowerShell commands.
 
-James Miller's departmental security group
-membership was subsequently verified from
-his workstation session.
+Departmental security group memberships were
+subsequently verified from each employee's
+workstation session.
 
 ### Employee Authentication Status
 
-| Employee | Account Provisioning | Domain Authentication | Least-Privilege Testing |
-|---|---|---|---|
-| James Miller | Completed | Passed | Passed |
-| Sarah Wilson | Completed | Pending | Pending |
-| Michael Brown | Completed | Pending | Pending |
+| Employee | Account Provisioning | Domain Authentication | First-Login Password Change | Least-Privilege Testing |
+|---|---|---|---|---|
+| James Miller | Completed | Passed | Completed | Passed |
+| Sarah Wilson | Completed | Passed | Completed | Passed |
+| Michael Brown | Completed | Passed | Completed | Passed |
 
 Detailed documentation is available in
 [Active Directory Administration](02-active-directory/README.md).
@@ -276,6 +325,7 @@ Active Directory domain controller.
 | Firmware | UEFI |
 | Secure Boot | Enabled |
 | TPM | Enabled |
+| Virtual Disk Controller | NVMe |
 | IPv4 Address | 192.168.50.20 |
 | DNS Server | 192.168.50.10 |
 | Domain | corp.example.test |
@@ -319,14 +369,46 @@ checks were completed:
 
 ### Domain Integration Results
 
-| Validation Check | Result |
+| Validation | Result |
 |---|---|
-| Domain membership | Passed |
+| Computer Name | PC01 |
+| Domain | corp.example.test |
 | PartOfDomain | True |
-| Secure channel | Healthy |
-| Domain controller discovery | Passed |
-| Domain controller IP | 192.168.50.10 |
-| Computer OU placement | Passed |
+| Secure Channel | True |
+| Discovered Domain Controller | DC01 |
+| Domain Controller IP | 192.168.50.10 |
+| Computer Organisational Unit | CORP/Computers |
+
+### Domain Membership Verification
+
+```powershell
+Get-CimInstance Win32_ComputerSystem |
+Select-Object Name, Domain, PartOfDomain
+```
+
+### Secure Channel Verification
+
+```powershell
+Test-ComputerSecureChannel -Verbose
+```
+
+Result:
+
+```text
+True
+```
+
+### Domain Controller Discovery
+
+```powershell
+nltest /dsgetdc:corp.example.test
+```
+
+### Computer Object Placement
+
+```text
+CN=PC01,OU=Computers,OU=CORP,DC=corp,DC=example,DC=test
+```
 
 The domain join troubleshooting process is
 documented in
@@ -334,32 +416,44 @@ documented in
 
 ## Employee Authentication and Least-Privilege Validation
 
-James Miller successfully authenticated on PC01
-using his Active Directory domain account.
+James Miller, Sarah Wilson and Michael Brown
+successfully authenticated on PC01 using their
+respective Active Directory domain accounts.
 
-### Employee Session
+### Employee Sessions
 
-| Component | Configuration |
-|---|---|
-| Employee | James Miller |
-| Department | IT |
-| Domain Username | CORP\james.miller |
-| Workstation | PC01 |
-| Security Group | CORP\SG-IT |
-| Account Type | Standard Domain User |
-| Authentication Status | Successful |
+| Employee | Domain Username | Security Group | Account Type |
+|---|---|---|---|
+| James Miller | CORP\james.miller | CORP\SG-IT | Standard Domain User |
+| Sarah Wilson | CORP\sarah.wilson | CORP\SG-HR | Standard Domain User |
+| Michael Brown | CORP\michael.brown | CORP\SG-Finance | Standard Domain User |
+
+### First-Login Password Change
+
+Each employee account was configured with a
+temporary password and a mandatory password
+change requirement.
+
+All three employees completed the planned
+first-login password change process.
+
+Passwords and other sensitive credentials
+are excluded from public documentation.
 
 ### Identity Verification
 
 ```powershell
+hostname
 whoami
+$env:USERDOMAIN
+$env:LOGONSERVER
 ```
 
-Result:
-
-```text
-corp\james.miller
-```
+| Employee | Verified Identity | Authentication |
+|---|---|---|
+| James Miller | corp\james.miller | Passed |
+| Sarah Wilson | corp\sarah.wilson | Passed |
+| Michael Brown | corp\michael.brown | Passed |
 
 ### Security Group Verification
 
@@ -367,33 +461,47 @@ corp\james.miller
 whoami /groups
 ```
 
-The employee's security token confirmed membership
-in the CORP\SG-IT departmental security group.
+| Employee | SG-IT | SG-HR | SG-Finance |
+|---|---|---|---|
+| James Miller | Present | Absent | Absent |
+| Sarah Wilson | Absent | Present | Absent |
+| Michael Brown | Absent | Absent | Present |
+
+Employee security tokens were inspected to verify
+appropriate departmental group membership and
+identify unexpected privileged group memberships.
 
 ### Administrative Privilege Verification
 
 ```powershell
-([Security.Principal.WindowsPrincipal] `
-[Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
-[Security.Principal.WindowsBuiltInRole]::Administrator)
+([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 ```
 
-Result:
+Expected and observed result:
 
 ```text
 False
 ```
 
-The current employee session did not possess
+| Employee | Active Administrator Privileges |
+|---|---|
+| James Miller | False |
+| Sarah Wilson | False |
+| Michael Brown | False |
+
+The tested employee sessions did not possess
 active administrator privileges.
 
 ### Restricted Administrative Access
+
+The following command was executed from each
+standard employee session:
 
 ```powershell
 net session
 ```
 
-Result:
+Expected and observed result:
 
 ```text
 System error 5 has occurred.
@@ -401,12 +509,20 @@ System error 5 has occurred.
 Access is denied.
 ```
 
-The administrative command was denied as expected.
+| Employee | Administrative Command Result |
+|---|---|
+| James Miller | Access denied |
+| Sarah Wilson | Access denied |
+| Michael Brown | Access denied |
+
+The administrative command was denied as expected
+for all three employees.
 
 ### User Account Control Verification
 
 An attempt was made to launch Windows PowerShell
-with administrative privileges.
+with administrative privileges while signed in
+as James Miller.
 
 Windows User Account Control displayed a credential
 prompt requiring an authorised administrator
@@ -415,26 +531,33 @@ username and password.
 The elevation request was cancelled without
 providing administrator credentials.
 
+This specific UAC credential prompt test was
+performed using the IT employee account.
+
 ### Security Validation Summary
 
-| Security Test | Expected Result | Actual Result |
-|---|---|---|
-| Employee authentication | Successful | Passed |
-| Departmental group membership | SG-IT present | Passed |
-| Administrator privilege check | False | Passed |
-| Administrative command | Access denied | Passed |
-| UAC elevation request | Administrator credentials required | Passed |
+| Security Test | IT | HR | Finance |
+|---|---|---|---|
+| Domain authentication | Passed | Passed | Passed |
+| First-login password change | Passed | Passed | Passed |
+| Departmental group membership | Passed | Passed | Passed |
+| Administrator privilege check | Passed | Passed | Passed |
+| Administrative command restriction | Passed | Passed | Passed |
 
 These results demonstrate successful domain
 authentication and least-privilege enforcement
-for the tested employee account.
+for the tested administrative operations.
 
 Departmental file and folder access permissions
 will be configured and tested separately.
 
+The completed employee onboarding process is
+documented in
+[REQ-001 - Employee Onboarding](04-support-tickets/REQ-001-employee-onboarding.md).
+
 ## Project Roadmap
 
-### Phase 1 — Infrastructure Deployment
+### Phase 1 - Infrastructure Deployment
 
 - [x] Project planning and technology selection
 - [x] Host hardware assessment
@@ -445,7 +568,7 @@ will be configured and tested separately.
 - [x] Private virtual network configuration
 - [x] Static IPv4 configuration
 
-### Phase 2 — Active Directory and DNS
+### Phase 2 - Active Directory and DNS
 
 - [x] Active Directory Domain Services installation
 - [x] Domain controller promotion
@@ -458,7 +581,7 @@ will be configured and tested separately.
 - [x] Domain controller DNS health verification
 - [x] Active Directory and DNS baseline snapshot
 
-### Phase 3 — Identity and Access Management
+### Phase 3 - Identity and Access Management
 
 - [x] Organisational unit creation
 - [x] Departmental security group creation
@@ -470,7 +593,7 @@ will be configured and tested separately.
 - [x] Employee account security validation
 - [x] Employee provisioning baseline snapshot
 
-### Phase 4 — Workstation Deployment
+### Phase 4 - Workstation Deployment
 
 - [x] Windows 11 Enterprise installation
 - [x] VMware Tools installation on workstation
@@ -485,18 +608,24 @@ will be configured and tested separately.
 - [x] Secure channel verification
 - [x] Domain controller discovery
 - [x] Workstation organisational unit assignment
-- [x] IT employee domain authentication
-- [x] Employee security group verification
-- [x] Standard user privilege verification
-- [x] Administrative access restriction verification
-- [x] UAC credential protection verification
 - [x] Workstation baseline snapshot
-- [ ] HR employee domain authentication
-- [ ] Finance employee domain authentication
-- [ ] Complete first-login password change validation
+- [x] IT employee domain authentication
+- [x] HR employee domain authentication
+- [x] Finance employee domain authentication
+- [x] First-login password change validation
+- [x] IT employee security group verification
+- [x] HR employee security group verification
+- [x] Finance employee security group verification
+- [x] Standard user privilege verification for all employees
+- [x] Administrative access restriction verification
+- [x] IT employee UAC credential protection verification
+- [x] Employee onboarding validation
+- [x] REQ-001 service request closure
+- [x] Employee authentication baseline snapshot
 
-### Phase 5 — File Services and Access Management
+### Phase 5 - File Services and Access Management
 
+- [ ] File services availability verification
 - [ ] Departmental shared folder creation
 - [ ] SMB share configuration
 - [ ] Share permissions configuration
@@ -504,11 +633,14 @@ will be configured and tested separately.
 - [ ] Department-based resource access configuration
 - [ ] Authorised access verification
 - [ ] Unauthorised access verification
+- [ ] Employee file creation and modification testing
 - [ ] Network drive mapping
 - [ ] Shared folder access troubleshooting
+- [ ] INC-005 shared folder access incident
+- [ ] File services documentation
 - [ ] File services baseline snapshot
 
-### Phase 6 — Group Policy and IT Support
+### Phase 6 - Group Policy and IT Support
 
 - [ ] Group Policy Object creation
 - [ ] User-based Group Policy configuration
@@ -522,7 +654,7 @@ will be configured and tested separately.
 - [ ] PowerShell administration scripts
 - [ ] Knowledge base documentation
 
-### Phase 7 — Endpoint Security and Monitoring
+### Phase 7 - Endpoint Security and Monitoring
 
 - [ ] Failed login investigation
 - [ ] Windows Event Viewer analysis
@@ -553,7 +685,7 @@ requests and security incidents.
 
 | Ticket | Scenario | Status |
 |---|---|---|
-| [REQ-001](04-support-tickets/REQ-001-employee-onboarding.md) | New employee onboarding | Provisioned - IT User Login Validated |
+| [REQ-001](04-support-tickets/REQ-001-employee-onboarding.md) | New employee onboarding | Closed |
 | INC-003 | Employee password reset | Planned |
 | INC-004 | Locked Active Directory account | Planned |
 | INC-005 | Shared folder access issue | Planned |
@@ -562,7 +694,7 @@ requests and security incidents.
 
 ### Incident Summary
 
-#### INC-000 — Virtual Machine Boot Failure
+#### INC-000 - Virtual Machine Boot Failure
 
 The virtual machine failed to boot because an
 incorrect Windows Server Languages and Optional
@@ -575,7 +707,7 @@ media.
 Successful operating system installation confirmed
 the resolution.
 
-#### INC-002 — DNS Resolution Timeouts
+#### INC-002 - DNS Resolution Timeouts
 
 DNS queries returned intermittent timeouts and
 an unknown DNS server name during initial
@@ -603,7 +735,7 @@ The incident is classified as mitigated because
 the exact cause of all default nslookup delays
 has not been conclusively established.
 
-#### INC-006 — Workstation Domain Join Issue
+#### INC-006 - Workstation Domain Join Issue
 
 The Windows 11 workstation failed to join the
 Active Directory domain during the initial
@@ -640,7 +772,7 @@ domain membership and a healthy secure channel.
 PC01 was subsequently moved into the custom
 CORP Computers organisational unit.
 
-#### REQ-001 — New Employee Onboarding
+#### REQ-001 - New Employee Onboarding
 
 Three fictional employee accounts were provisioned
 for the IT, HR and Finance departments.
@@ -656,23 +788,33 @@ The onboarding process included:
 - Mandatory first-login password change configuration.
 - Account enabled status verification.
 - Group membership privilege verification.
-- IT employee domain authentication.
+- Workstation domain authentication.
+- First-login password change validation.
 - Workstation security group verification.
 - Least-privilege access verification.
 - Administrative access restriction verification.
-- UAC credential protection verification.
+- IT employee UAC credential protection verification.
 
-All three employee accounts have been provisioned.
+All three employee accounts were provisioned
+and successfully authenticated on PC01.
 
-James Miller successfully authenticated on PC01
-and completed least-privilege access testing.
+Departmental security group memberships were
+verified for each employee.
 
-Authentication testing for Sarah Wilson and
-Michael Brown remains pending.
+Administrative privilege checks returned False
+for all three employee sessions.
 
-The service request will be closed after the
-remaining employee authentication and first-login
-password change validations are completed.
+Attempts to execute the tested administrative
+command were denied as expected.
+
+All planned employee onboarding validation
+activities have been completed.
+
+The service request has been closed.
+
+Departmental file and folder permissions remain
+outside the completed onboarding scope and will
+be configured during Phase 5.
 
 ## Troubleshooting Methodology
 
@@ -741,11 +883,12 @@ and unresolved technical limitations.
 | First-login password change configuration | Passed |
 | Group membership privilege verification | Passed |
 | IT employee authentication | Passed |
-| HR employee authentication | Pending |
-| Finance employee authentication | Pending |
-| First-login password change validation for all employees | Pending |
-| Department-based resource access | Pending |
-| Employee offboarding | Pending |
+| HR employee authentication | Passed |
+| Finance employee authentication | Passed |
+| First-login password change validation | Completed |
+| Employee onboarding | Closed |
+| Department-based resource access | Planned |
+| Employee offboarding | Planned |
 
 ### Endpoint Validation
 
@@ -762,17 +905,22 @@ and unresolved technical limitations.
 | Domain controller discovery | Passed |
 | Computer organisational unit placement | Passed |
 | IT domain user authentication | Passed |
-| Employee security group verification | Passed |
-| Standard user privilege verification | Passed |
-| Restricted administrative access | Passed |
-| UAC credential protection | Passed |
+| HR domain user authentication | Passed |
+| Finance domain user authentication | Passed |
+| Employee security group verification | Passed for all employees |
+| Standard user privilege verification | Passed for all employees |
+| Restricted administrative access | Passed for all employees |
+| IT employee UAC credential protection | Passed |
 | Workstation baseline snapshot | Completed |
-| Shared folder access | Pending |
-| NTFS permissions | Pending |
-| Group Policy application | Pending |
-| Endpoint security verification | Pending |
+| Employee authentication baseline snapshot | Completed |
+| Shared folder access | Planned |
+| NTFS permissions | Planned |
+| Group Policy application | Planned |
+| Endpoint security verification | Planned |
 
-### Known Limitations
+## Known Limitations
+
+### DNS Resolution Behaviour
 
 Default nslookup queries without a trailing dot
 may experience DNS resolution delays.
@@ -791,18 +939,42 @@ checks passed.
 
 Further details are documented in INC-002.
 
-Additional environmental limitations include:
+### Infrastructure Limitations
 
 - A single domain controller without redundancy.
 - An isolated host-only network without configured
   internet access.
 - A single employee workstation.
-- Departmental resource permissions not yet configured.
-- Group Policy configuration not yet completed.
-- Endpoint security auditing not yet completed.
+- Windows Server and Windows 11 Evaluation editions.
+- No independent backup or disaster recovery infrastructure.
+
+### Access Management Limitations
+
+- Departmental resource permissions are not yet configured.
+- SMB share permissions are not yet implemented.
+- NTFS permissions are not yet implemented.
+- Group Policy configuration is not yet completed.
+- Endpoint security auditing is not yet completed.
+
+Employee authentication and departmental group
+membership do not automatically enforce resource
+access restrictions.
+
+File and folder permissions must be configured
+and validated separately.
+
+### File Services Architecture
+
+Departmental file services are planned to be
+implemented on DC01 to reduce virtual machine
+resource requirements.
+
+Production enterprise environments would generally
+separate file services from domain controller
+infrastructure.
 
 These limitations reflect the current development
-stage of the personal lab environment.
+stage and educational scope of the lab environment.
 
 ## Virtual Machine Recovery Snapshots
 
@@ -813,24 +985,38 @@ controlled recovery points.
 | Virtual Machine | Snapshot Name | Purpose |
 |---|---|---|
 | DC01 | Pre-Active-Directory | Recovery before Active Directory deployment |
-| DC01 | DC01-AD-DNS-Baseline | Validated Active Directory and DNS configuration |
+| DC01 | DC01-AD-DNS-Baseline | Validated AD DS and DNS configuration |
 | DC01 | DC01-AD-User-Provisioning-Complete | Completed employee provisioning |
 | PC01 | PC01-Domain-Joined-Baseline | Validated workstation domain integration |
+| PC01 | PC01-Employee-Authentication-Complete | Completed employee authentication and least-privilege validation |
 
-The workstation baseline snapshot includes:
+### Employee Authentication Recovery Baseline
+
+The latest PC01 snapshot preserves the
+workstation state following:
 
 - Successful domain membership.
 - Healthy secure channel.
 - Domain controller discovery.
 - Computer organisational unit placement.
 - IT employee authentication.
+- HR employee authentication.
+- Finance employee authentication.
+- First-login password change validation.
 - Departmental security group verification.
-- Least-privilege access verification.
+- Standard user privilege verification.
 - Administrative access restriction verification.
-- UAC credential protection verification.
+
+This baseline provides a workstation recovery
+point before implementing departmental file
+services and Group Policy configurations.
 
 Snapshots provide lab recovery points but do not
 replace independent system backups.
+
+Restoring an older domain-joined workstation
+snapshot may require secure channel verification
+or repair.
 
 ## PowerShell Administration
 
@@ -848,33 +1034,31 @@ and post-change verification.
 | ipconfig /all | Detailed TCP/IP configuration |
 | Get-Service | Windows service verification |
 | ping | Network connectivity verification |
-| Test-NetConnection | TCP port connectivity verification |
+| Test-NetConnection | TCP connectivity verification |
+| nslookup | DNS resolution testing |
 | Get-DnsClientServerAddress | DNS client configuration inspection |
 | Get-DnsServerZone | DNS zone inspection |
-| Get-DnsServerResourceRecord | DNS resource record verification |
-| Resolve-DnsName | DNS record resolution |
-| nslookup | DNS troubleshooting |
-| dcdiag /test:dns | Domain controller DNS health checks |
+| dcdiag /test:dns | Domain controller DNS health verification |
 
-### Active Directory Commands
+### Active Directory Administration Commands
 
 | Command | Purpose |
 |---|---|
-| Get-ADDomain | Active Directory domain verification |
+| Get-ADDomain | Domain configuration verification |
 | Get-ADDomainController | Domain controller verification |
 | New-ADOrganizationalUnit | Organisational unit creation |
 | Get-ADOrganizationalUnit | Organisational unit verification |
 | New-ADGroup | Security group creation |
-| Set-ADGroup | Security group configuration |
 | Get-ADGroup | Security group inspection |
-| New-ADUser | Employee account provisioning |
+| Set-ADGroup | Security group configuration |
+| New-ADUser | Employee account creation |
 | Set-ADUser | Employee account configuration |
-| Get-ADUser | Employee account inspection |
+| Get-ADUser | Employee account verification |
 | Add-ADGroupMember | Security group membership assignment |
-| Get-ADGroupMember | Security group membership verification |
+| Get-ADGroupMember | Group membership verification |
 | Get-ADPrincipalGroupMembership | Employee group membership verification |
-| Read-Host -AsSecureString | Secure password input |
 | Get-ADComputer | Computer object verification |
+| Read-Host -AsSecureString | Secure password input |
 
 ### Workstation and Authentication Commands
 
@@ -886,8 +1070,11 @@ and post-change verification.
 | Get-CimInstance | Computer system and domain information |
 | Test-ComputerSecureChannel | Domain trust relationship verification |
 | nltest /dsgetdc | Domain controller discovery |
+| hostname | Workstation identity verification |
 | whoami | Current user identity verification |
 | whoami /groups | Current security group membership |
+| $env:USERDOMAIN | Domain identity verification |
+| $env:LOGONSERVER | Logon server identification |
 | WindowsPrincipal.IsInRole | Administrative privilege verification |
 | net session | Administrative access restriction testing |
 
@@ -920,13 +1107,41 @@ configuration and validation milestones.
 
 ![Computer OU placement](07-screenshots/71-pc01-computer-ou-aduc.png)
 
-### Employee Security Group Verification
+### IT Employee Security Group Verification
 
-![Employee security group verification](07-screenshots/74-employee-security-group-verification.png)
+![IT employee security group verification](07-screenshots/74-employee-security-group-verification.png)
 
 ### Workstation Baseline Snapshot
 
 ![Workstation baseline snapshot](07-screenshots/78-pc01-domain-joined-baseline-snapshot.png)
+
+### HR Employee Authentication
+
+![HR employee authentication](07-screenshots/80-hr-employee-domain-login-verification.webp)
+
+### HR Employee Security Group Verification
+
+![HR employee security group verification](07-screenshots/81-hr-employee-security-group-verification.webp)
+
+### HR Employee Least-Privilege Verification
+
+![HR employee least-privilege verification](07-screenshots/82-hr-employee-least-privilege-verification.webp)
+
+### Finance Employee Authentication
+
+![Finance employee authentication](07-screenshots/84-finance-employee-domain-login-verification.webp)
+
+### Finance Employee Security Group Verification
+
+![Finance employee security group verification](07-screenshots/85-finance-employee-security-group-verification.webp)
+
+### Finance Employee Least-Privilege Verification
+
+![Finance employee least-privilege verification](07-screenshots/86-finance-employee-least-privilege-verification.webp)
+
+### Employee Authentication Recovery Snapshot
+
+![Employee authentication recovery snapshot](07-screenshots/87-pc01-employee-authentication-complete-snapshot.png)
 
 Additional screenshots and detailed technical
 evidence are available in the relevant project
@@ -961,14 +1176,17 @@ documentation and support tickets.
 - Group-based identity management
 - Temporary password configuration
 - Mandatory first-login password change configuration
+- First-login password change validation
 - Least-privilege group membership verification
 - Employee domain authentication
 - Computer organisational unit assignment
 - Domain trust relationship verification
 - Employee security token verification
 - Administrative privilege validation
+- Restricted administrative command testing
 - User Account Control verification
 - Employee onboarding documentation
+- Employee onboarding service request closure
 
 ### Networking
 
@@ -1003,6 +1221,8 @@ documentation and support tickets.
 - Workstation domain joining
 - Computer object verification
 - Secure channel verification
+- Employee identity verification
+- Security token inspection
 - Administrative privilege testing
 
 ### IT Support and Documentation
@@ -1017,6 +1237,7 @@ documentation and support tickets.
 - Incident ticket documentation
 - Service request documentation
 - Employee onboarding
+- Service request closure
 - Evidence collection
 - Technical communication
 - Documentation of unresolved limitations
@@ -1048,15 +1269,57 @@ and administration practices.
 - Mandatory first-login password changes.
 - Protection of administrative credentials.
 - Standard user workstation sessions.
+- Employee security token verification.
 - Administrative access restriction verification.
 - User Account Control credential protection.
 - Computer object separation through organisational units.
+- Accidental deletion protection for organisational units.
 - Configuration change verification.
 - Virtual machine snapshots before major changes.
 - Documentation of known security and technical limitations.
 
 Passwords, recovery credentials and other sensitive
 information are not included in public documentation.
+
+## Lessons Learned
+
+- Infrastructure deployment requires structured
+  pre-configuration and post-configuration validation.
+
+- DNS functionality is essential for reliable
+  Active Directory domain integration.
+
+- Successful domain authentication does not
+  automatically confirm appropriate access privileges.
+
+- Employee account provisioning should include
+  workstation authentication and security validation.
+
+- Active Directory group membership should be
+  verified both in the directory and in the
+  employee's active security token.
+
+- An access denied result can represent a successful
+  security test when the operation is intentionally
+  restricted.
+
+- Administrative privileges should not be granted
+  to standard employee accounts without a valid
+  operational requirement.
+
+- Departmental security groups provide a foundation
+  for access management but require resource
+  permissions to enforce departmental access.
+
+- Technical documentation should distinguish
+  confirmed root causes from suspected causes.
+
+- Recovery snapshots support controlled lab
+  troubleshooting but do not replace backups.
+
+- Service requests should be closed only after
+  the requested configuration and validation
+  activities have been completed.
 
 ## Project Documentation
 
@@ -1065,9 +1328,10 @@ information are not included in public documentation.
 | [Lab Environment](01-lab-setup/environment.md) | Infrastructure and technical configuration |
 | [Active Directory Administration](02-active-directory/README.md) | Organisational units, security groups, employee accounts and domain integration |
 | [Support Tickets](04-support-tickets/) | Incident investigation and resolution |
-| [Employee Onboarding](04-support-tickets/REQ-001-employee-onboarding.md) | Employee provisioning and authentication validation |
+| [Employee Onboarding](04-support-tickets/REQ-001-employee-onboarding.md) | Completed employee provisioning and authentication validation |
 | [Workstation Domain Join Incident](04-support-tickets/INC-006-workstation-domain-join-issue.md) | Domain join troubleshooting and resolution |
 | [PowerShell](05-powershell/) | Administration and troubleshooting commands |
+| [Host Hardware Assessment](05-powershell/host-hardware-assessment.md) | Host machine resource assessment |
 | [Screenshots](07-screenshots/) | Supporting technical evidence |
 
 ## Learning Objectives
@@ -1091,35 +1355,22 @@ information are not included in public documentation.
 
 ## Next Steps
 
-The core infrastructure and workstation domain
-integration have been completed.
+The core infrastructure, Active Directory,
+employee provisioning, workstation deployment
+and employee authentication validation have
+been completed.
 
-The next practical milestone is the completion
-of employee authentication validation followed
-by departmental file services configuration.
+The next practical milestone is Phase 5 -
+File Services and Access Management.
 
-### Employee Authentication
+### Planned Departmental Folder Structure
 
-1. Validate Sarah Wilson's domain authentication.
-2. Verify HR departmental security group membership.
-3. Validate Michael Brown's domain authentication.
-4. Verify Finance departmental security group membership.
-5. Complete first-login password change validation.
-6. Complete and close REQ-001.
-
-### File Services and Access Management
-
-1. Create departmental shared folders on DC01.
-2. Configure SMB file sharing.
-3. Configure share permissions.
-4. Configure NTFS permissions.
-5. Assign permissions using Active Directory security groups.
-6. Verify authorised departmental access.
-7. Verify unauthorised departmental access restrictions.
-8. Configure network drive mapping.
-9. Simulate shared folder access troubleshooting.
-10. Document findings and supporting evidence.
-11. Create a file services baseline snapshot.
+```text
+Departmental Shares
+├── IT
+├── HR
+└── Finance
+```
 
 ### Planned Departmental Access Model
 
@@ -1134,6 +1385,58 @@ planned configuration for the next project phase.
 
 These permissions have not yet been implemented
 or validated.
+
+Administrative and system access will be retained
+as required for authorised management.
+
+### Planned File Services Architecture
+
+```mermaid
+flowchart TD
+    A["DC01 - Planned File Services"]
+    B["IT Share"]
+    C["HR Share"]
+    D["Finance Share"]
+    E["CORP - SG-IT"]
+    F["CORP - SG-HR"]
+    G["CORP - SG-Finance"]
+    H["James Miller"]
+    I["Sarah Wilson"]
+    J["Michael Brown"]
+
+    A --> B
+    A --> C
+    A --> D
+    H --> E
+    I --> F
+    J --> G
+    E --> B
+    F --> C
+    G --> D
+```
+
+The diagram represents the intended group-based
+departmental access configuration.
+
+### File Services and Access Management
+
+1. Verify file services availability on DC01.
+2. Create departmental shared folders.
+3. Configure SMB file sharing.
+4. Configure share permissions.
+5. Configure NTFS permissions.
+6. Assign permissions using Active Directory security groups.
+7. Verify authorised departmental access.
+8. Verify unauthorised departmental access restrictions.
+9. Test employee file creation and modification.
+10. Configure network drive mapping.
+11. Simulate shared folder access troubleshooting.
+12. Document INC-005.
+13. Document configuration and supporting evidence.
+14. Create a file services baseline snapshot.
+
+Access validation will be performed from PC01
+using each employee's standard domain account.
 
 Following file services configuration, the project
 will progress to Group Policy administration,
