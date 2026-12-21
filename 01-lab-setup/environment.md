@@ -754,27 +754,27 @@ Detailed service request documentation:
 
 ### HR Employee Domain Authentication
 
-![HR employee domain authentication](../07-screenshots/80-hr-employee-domain-login-verification.webp)
+![HR employee domain authentication](../07-screenshots/80-hr-employee-domain-login-verification.png)
 
 ### HR Employee Security Group Verification
 
-![HR employee security group verification](../07-screenshots/81-hr-employee-security-group-verification.webp)
+![HR employee security group verification](../07-screenshots/81-hr-employee-security-group-verification.png)
 
 ### HR Employee Least-Privilege Verification
 
-![HR employee least-privilege verification](../07-screenshots/82-hr-employee-least-privilege-verification.webp)
+![HR employee least-privilege verification](../07-screenshots/82-hr-employee-least-privilege-verification.png)
 
 ### Finance Employee Domain Authentication
 
-![Finance employee domain authentication](../07-screenshots/84-finance-employee-domain-login-verification.webp)
+![Finance employee domain authentication](../07-screenshots/84-finance-employee-domain-login-verification.png)
 
 ### Finance Employee Security Group Verification
 
-![Finance employee security group verification](../07-screenshots/85-finance-employee-security-group-verification.webp)
+![Finance employee security group verification](../07-screenshots/85-finance-employee-security-group-verification.png)
 
 ### Finance Employee Least-Privilege Verification
 
-![Finance employee least-privilege verification](../07-screenshots/86-finance-employee-least-privilege-verification.webp)
+![Finance employee least-privilege verification](../07-screenshots/86-finance-employee-least-privilege-verification.png)
 
 ### Employee Authentication Recovery Snapshot
 
